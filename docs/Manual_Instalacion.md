@@ -28,18 +28,18 @@ ollama --version
 Descarga el modelo del LLM utilizado por el agente:
 
 ```bash
-ollama pull phi3
+ollama pull qwen2.5-coder:3b
 ```
 
 Verifica que el modelo esté disponible:
 
 ```bash
-ollama list        # debe aparecer phi3:latest
+ollama list        # debe aparecer qwen2.5-coder:3b:latest
 curl http://localhost:11434/api/tags
 ```
 
 > **Alternativa más ligera:** el proyecto también fue probado con
-> `qwen2.5-coder:3b` (1.9 GB frente a los 2.2 GB de `phi3`).
+> `qwen2.5-coder:3b` (1.9 GB frente a los 2.2 GB de `qwen2.5-coder:3b`).
 > Para usarlo: `ollama pull qwen2.5-coder:3b` y luego `export OLLAMA_MODEL=qwen2.5-coder:3b`.
 > El modelo activo se controla **siempre** con la variable de entorno `OLLAMA_MODEL`.
 
@@ -177,7 +177,7 @@ Abre en el navegador: **http://127.0.0.1:7860**
 | Variable | Por defecto | Descripción |
 |---|---|---|
 | `OLLAMA_URL` | `http://localhost:11434` | Servidor Ollama |
-| `OLLAMA_MODEL` | `phi3` | Modelo a usar |
+| `OLLAMA_MODEL` | `qwen2.5-coder:3b` | Modelo a usar |
 | `API_URL` | `http://localhost:8000` | API de predicción |
 | `OLLAMA_TIMEOUT` | `180` | Segundos máx. por llamada al LLM |
 | `API_TIMEOUT` | `30` | Segundos máx. por llamada a la API |
@@ -185,7 +185,7 @@ Abre en el navegador: **http://127.0.0.1:7860**
 | `GRADIO_SERVER_PORT` | `7860` | Puerto de Gradio |
 
 ```bash
-export OLLAMA_MODEL=phi3
+export OLLAMA_MODEL=qwen2.5-coder:3b
 export API_URL=http://localhost:8000
 ```
 
@@ -260,7 +260,7 @@ API_PORT=8001 docker compose up          # si el 8000 está ocupado en tu máqui
 | Síntoma | Causa probable | Solución |
 |---|---|---|
 | `No se pudo conectar a Ollama...` | Ollama parado | `ollama serve` |
-| `El modelo 'phi3' no existe` | Modelo no descargado | `ollama pull phi3` |
+| `El modelo 'qwen2.5-coder:3b' no existe` | Modelo no descargado | `ollama pull qwen2.5-coder:3b` |
 | `No se pudo conectar a la API...` | API caída | `uvicorn api.main:app --port 8000` |
 | `Faltan datos obligatorios...` | Prompt incompleto | Ver [Manual de Usuario](Manual_Usuario.md) |
 | `HTTP 422` | Valor fuera de rango | Revisar tipos/límites en `/docs` |
