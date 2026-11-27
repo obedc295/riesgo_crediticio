@@ -34,7 +34,7 @@ Todo corre en local: ni datos ni llamadas salen de la máquina.
 ┌────────────────────────────────────────────────────────────────────────┐
 │                     AGENTE LLM  (agent/agent_logic.py)                 │
 │                                                                        │
-│  (1) EXTRAER ──► prompts.py::EXTRACTION_PROMPT ──► Ollama (phi3)       │
+│  (1) EXTRAER ──► prompts.py::EXTRACTION_PROMPT ──► Ollama (qwen2.5-coder:3b)       │
 │                  JSON con las 10 características                       │
 │                                                                        │
 │  (2) PREDICIR ─► POST http://localhost:8000/predict                    │
@@ -42,7 +42,7 @@ Todo corre en local: ni datos ni llamadas salen de la máquina.
 │  (3) DECIDIR ──► REGLAS_NEGOCIO:  low→aprobar /                       │
 │                                medium→documentación / high→rechazar    │
 │                                                                        │
-│  (4) JUSTIFICAR ► prompts.py::JUSTIFICATION_PROMPT ─► Ollama (phi3)    │
+│  (4) JUSTIFICAR ► prompts.py::JUSTIFICATION_PROMPT ─► Ollama (qwen2.5-coder:3b)    │
 └────────────────────────────────┬───────────────────────────────────────┘
                                  │  10 características (JSON)
                                  ▼
@@ -184,7 +184,7 @@ devuelve en `top_factors`:
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-ollama pull phi3
+ollama pull qwen2.5-coder:3b
 
 uvicorn api.main:app --port 8000              # terminal 1: API → :8000
 python agent/app_gradio.py                    # terminal 2: UI → :7860
@@ -198,7 +198,7 @@ python agent/app_gradio.py                    # terminal 2: UI → :7860
 ### Docker
 
 ```bash
-ollama pull phi3
+ollama pull qwen2.5-coder:3b
 docker compose up --build
 # UI  → http://localhost:7860
 # API → http://localhost:8000/docs
@@ -224,7 +224,7 @@ docker compose up --build
 | Variable | Por defecto | Descripción |
 |---|---|---|
 | `OLLAMA_URL` | `http://localhost:11434` | Servidor Ollama |
-| `OLLAMA_MODEL` | `phi3` | Modelo LLM |
+| `OLLAMA_MODEL` | `qwen2.5-coder:3b` | Modelo LLM |
 | `API_URL` | `http://localhost:8000` | API de predicción |
 | `OLLAMA_TIMEOUT` | `180` | Timeout LLM (s) |
 | `API_TIMEOUT` | `30` | Timeout API (s) |
